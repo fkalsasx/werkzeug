@@ -1097,3 +1097,30 @@ def test_etag_strong_comparison(header: ETagSet, etag: ETag, expect: bool) -> No
 )
 def test_etag_weak_comparison(header: ETagSet, etag: ETag, expect: bool) -> None:
     assert header.contains_weak(etag) is expect
+
+
+@pytest.mark.parametrize(
+    ("value", "expect"),
+    [
+        ('"abc"', ETag("abc")),
+        ('W/"abc"', ETag("abc", weak=True)),
+        ('w/"abc"', ETag("abc", weak=True)),
+        ('""', ETag("")),
+        ('W/""', ETag("", weak=True)),
+        ('"', None),
+        ('W/"', None),
+        ('w/"', None),
+        ('"a"b"', None),
+        ('W/"a"b"', None),
+        ("abc", None),
+        ("", None),
+        (None, None),
+    ],
+)
+def test_etag_from_header(value: str | None, expect: ETag | None) -> None:
+    assert ETag.from_header(value) == expect
+
+
+@pytest.mark.parametrize("value", ['"', '"a"b"'])
+def test_if_range_from_header_invalid_etag(value: str) -> None:
+    assert not ds.IfRange.from_header(value)

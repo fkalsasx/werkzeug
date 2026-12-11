@@ -4,6 +4,8 @@ Version 3.2.0
 -------------
 
 -   Drop support for Python 3.9 and 3.10. :pr:`3098`
+-   ``ETag.from_header`` rejects a single quote and unescaped internal quotes.
+    :issue:`3359`
 -   Remove previous deprecated code: :pr:`3099`
 
     -   ``OrderedMultiDict`` and ``ImmutableOrderedMultiDict`` are removed.

@@ -60,7 +60,11 @@ class ETag:
             weak = True
             start = 2
 
-        if not (value.startswith('"', start) and value.endswith('"', start)):
+        if (
+            len(value) < start + 2
+            or not (value.startswith('"', start) and value.endswith('"'))
+            or '"' in value[start + 1 : -1]
+        ):
             # invalid, value must be quoted
             return None
 
